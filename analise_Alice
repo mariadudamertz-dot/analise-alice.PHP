@@ -38,7 +38,7 @@ print("11 - O sufixo \"mente\" aparece $sufixo_mente vezes.\n\n");
 //12. Compare os resultados obtidos com substr_count() e preg_match_all('/\bpalavra\b/u', ...) para as palavras rei, gato e a, considerando o texto em letras minúsculas.
 $quantidade_reiSubstr = substr_count($livroMinusculizado, "Rei");
 $quantidade_reiReg = preg_match_all("/\brei\b/ui", $livro); 
-print("usando substr_count: $quantidade_reiSubstr. Usando preg_match_all: $quantidade_reiReg");
+print("usando substr_count: $quantidade_reiSubstr. Usando preg_match_all: $quantidade_reiReg\n\n");
 
 //13. Conte quantas vezes cada um dos seguintes personagens é citado no livro: Chapeleiro, Coelho, Gato, Lagarta, Duquesa, Lebre, Grifo, Tartaruga.
 
@@ -47,3 +47,13 @@ print("usando substr_count: $quantidade_reiSubstr. Usando preg_match_all: $quant
 $livro_limpo = str_replace(["\n", "\t", ";", ".", ",", "!", "?"], " ", $livro);
 $livro_explodido = explode(" ", $livro_limpo);
 $maior_palavra = "";
+
+foreach ($livro_explodido as $palavra) {
+    if (mb_strlen($palavra) > mb_strlen($maior_palavra)) {
+        $maior_palavra = $palavra;
+    }
+}
+
+print("14 - A maior palavra é $maior_palavra\n\n");
+
+//15. Analise a pontuação do livro: ele é mais exclamativo ou interrogativo? Conte a quantidade de pontos de exclamação (!) e de interrogação (?) e compare os resultados.
